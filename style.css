@@ -1,0 +1,288 @@
+/* =========================================
+   1. 變數與全域設定 (科技感霓虹色彩)
+   ========================================= */
+:root {
+    --bg-base: #02040a;
+    --text-main: #f8fafc;
+    --text-muted: #8b9eb3;
+    --text-code: #10b981; /* 駭客綠 */
+    
+    --neon-gold: #eab308;
+    --neon-pink: #ec4899;
+    --neon-cyan: #06b6d4;
+    
+    --glass-bg: rgba(13, 17, 26, 0.6);
+    --glass-border: rgba(6, 182, 212, 0.15);
+    
+    --transition-fast: 0.3s ease;
+    --transition-smooth: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'SF Pro Display', 'Microsoft JhengHei', sans-serif; }
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 網格與 CRT 掃描線特效 (增強科技感) */
+body::before {
+    content: ""; position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -3; pointer-events: none;
+    animation: bgScroll 30s linear infinite;
+}
+body::after {
+    content: ""; position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+    background-size: 100% 4px;
+    z-index: 9999; pointer-events: none;
+    opacity: 0.3;
+}
+
+.ambient-light {
+    position: fixed;
+    top: 50%; left: 50%;
+    width: 80vw; height: 80vw;
+    background: radial-gradient(circle, rgba(6,182,212,0.05) 0%, rgba(236,72,153,0.03) 30%, transparent 60%);
+    transform: translate(-50%, -50%);
+    z-index: -2; pointer-events: none;
+    animation: pulseLight 10s ease-in-out infinite alternate;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* =========================================
+   2. 導覽列
+   ========================================= */
+header {
+    position: fixed;
+    top: 0; width: 100%;
+    background: rgba(2, 4, 10, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    z-index: 1000;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 5%;
+}
+
+.text-logo {
+    font-size: 20px; font-weight: 900; letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--text-main), var(--neon-pink));
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: gradientShift 4s linear infinite;
+    white-space: nowrap;
+}
+
+nav ul { list-style: none; display: flex; gap: 30px; }
+nav a {
+    font-size: 13px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--text-muted);
+    transition: var(--transition-fast); position: relative;
+}
+nav a:hover { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+
+/* 中文輔助導覽文字 */
+.nav-zh { display: block; font-size: 10px; font-weight: 400; color: rgba(255,255,255,0.4); text-align: center; margin-top: 2px; letter-spacing: 0; }
+nav a:hover .nav-zh { color: var(--neon-cyan); }
+
+/* =========================================
+   3. Hero 區塊
+   ========================================= */
+section { padding: 120px 5% 60px; max-width: 1200px; margin: 0 auto; position: relative; }
+
+#hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding-top: 80px;
+}
+
+.cyber-core {
+    position: relative; width: 140px; height: 140px; margin-bottom: 40px;
+    display: flex; justify-content: center; align-items: center;
+}
+.cyber-ring { position: absolute; border-radius: 50%; border: 2px solid transparent; }
+.ring-1 { width: 100%; height: 100%; border-top-color: var(--neon-cyan); border-bottom-color: var(--neon-pink); animation: spin 4s linear infinite; }
+.ring-2 { width: 70%; height: 70%; border-left-color: var(--text-main); border-right-color: var(--neon-gold); animation: spinReverse 3s linear infinite; }
+.core-text { font-size: 18px; font-weight: 900; color: var(--text-main); text-shadow: 0 0 15px var(--neon-cyan); letter-spacing: 1px;}
+
+.hero-title { font-size: 3rem; font-weight: 900; line-height: 1.2; margin-bottom: 20px; letter-spacing: -1px; }
+.typewriter-text { color: var(--neon-cyan); border-right: 3px solid var(--neon-cyan); animation: blinkCursor 0.7s infinite; text-shadow: 0 0 20px rgba(6,182,212,0.4); display: inline-block; min-width: 10px; }
+.hero-subtitle { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; line-height: 1.8;}
+
+/* =========================================
+   4. 交叉動畫設定 (Cross-Reveal)
+   ========================================= */
+.reveal-left {
+    opacity: 0; transform: translateX(-60px) skewX(2deg); transition: var(--transition-smooth);
+}
+.reveal-right {
+    opacity: 0; transform: translateX(60px) skewX(-2deg); transition: var(--transition-smooth);
+}
+.reveal-up {
+    opacity: 0; transform: translateY(40px); transition: var(--transition-smooth);
+}
+/* 當元素進入畫面時的終點狀態 */
+.reveal-left.active, .reveal-right.active, .reveal-up.active {
+    opacity: 1; transform: translate(0, 0) skewX(0);
+}
+
+/* 裝飾性交叉線條背景 */
+.cross-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1s; overflow: hidden;
+}
+.cross-bg.active { opacity: 0.15; }
+.cross-line {
+    position: absolute; background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+}
+.line-1 { width: 200%; height: 1px; top: 50%; left: -50%; transform: rotate(15deg); }
+.line-2 { width: 200%; height: 1px; top: 50%; left: -50%; transform: rotate(-15deg); }
+
+/* =========================================
+   5. 內容區塊 (經歷與超強後端終端機)
+   ========================================= */
+.section-title {
+    font-size: 2rem; font-weight: 900; margin-bottom: 50px;
+    display: inline-block; position: relative; color: var(--text-main);
+}
+.section-title span { display: block; font-size: 14px; color: var(--neon-cyan); font-family: monospace; letter-spacing: 2px; margin-bottom: 5px; font-weight: normal;}
+.section-title::after {
+    content: ''; position: absolute; bottom: -8px; left: 0;
+    width: 50px; height: 3px; background: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+#about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; }
+
+.glass-card {
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    border-radius: 12px; padding: 30px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* 終端機 UI (展現後端實力) */
+.terminal-window {
+    background: #09090b; border: 1px solid #27272a;
+    border-radius: 8px; overflow: hidden; font-family: 'Courier New', Courier, monospace;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6); width: 100%;
+}
+.terminal-header {
+    background: #18181b; padding: 10px 15px;
+    display: flex; gap: 8px; align-items: center; border-bottom: 1px solid #27272a;
+}
+.term-dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot-r { background: #ef4444; } .dot-y { background: #f59e0b; } .dot-g { background: #10b981; }
+.term-title { color: #a1a1aa; font-size: 11px; margin-left: auto; letter-spacing: 1px; }
+
+.terminal-body { padding: 20px; font-size: 13px; color: var(--text-code); line-height: 1.6; min-height: 200px; overflow-x: auto; white-space: pre-wrap; word-break: break-all;}
+.cmd-line { display: flex; margin-bottom: 5px; flex-wrap: wrap;}
+.cmd-prompt { color: var(--neon-pink); margin-right: 8px; }
+.cmd-text { color: var(--text-main); }
+.cmd-comment { color: #6b7280; margin-bottom: 5px; display: block;}
+
+/* 經歷時間軸 */
+.timeline-item { margin-bottom: 25px; padding-left: 20px; border-left: 2px solid #27272a; position: relative; }
+.timeline-item::before {
+    content: ''; position: absolute; left: -6px; top: 6px;
+    width: 10px; height: 10px; border-radius: 50%; background: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+.time-title { font-size: 1.1rem; font-weight: 800; color: var(--text-main); }
+.time-date { font-size: 0.85rem; color: var(--neon-cyan); font-family: monospace; margin: 4px 0 6px; }
+.time-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;}
+
+.skill-tag {
+    display: inline-block; padding: 5px 12px;
+    background: transparent; border: 1px solid var(--neon-pink);
+    border-radius: 4px; font-size: 0.8rem; color: var(--neon-pink);
+    margin: 0 6px 8px 0; font-family: monospace;
+    transition: var(--transition-fast);
+}
+.skill-tag:hover { background: var(--neon-pink); color: #fff; box-shadow: 0 0 15px rgba(236,72,153,0.5); transform: translateY(-2px); }
+
+/* =========================================
+   6. 聯絡表單 (駭客終端風格)
+   ========================================= */
+.form-wrapper { max-width: 600px; margin: 0 auto; width: 100%; }
+.input-box {
+    width: 100%; padding: 16px; margin-bottom: 15px;
+    background: rgba(0,0,0,0.5); border: 1px solid #27272a;
+    border-radius: 4px; color: var(--text-main); font-size: 0.95rem;
+    transition: var(--transition-fast); outline: none; font-family: inherit;
+}
+.input-box:focus { border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(6, 182, 212, 0.2); }
+textarea.input-box { height: 120px; resize: vertical; }
+
+.submit-btn {
+    width: 100%; padding: 16px; background: var(--neon-cyan); color: #000;
+    font-size: 1rem; font-weight: 900; letter-spacing: 2px;
+    border: none; border-radius: 4px; cursor: pointer; transition: var(--transition-fast);
+    display: flex; justify-content: center; align-items: center; gap: 10px;
+}
+.submit-btn:hover { background: var(--text-main); box-shadow: 0 0 25px var(--neon-cyan); }
+
+#form-status { margin-top: 15px; text-align: center; font-size: 14px; font-family: monospace; }
+.status-success { color: #10b981; } .status-error { color: #ef4444; }
+
+footer { text-align: center; padding: 25px 5%; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid #18181b; font-family: monospace; }
+
+/* =========================================
+   7. Keyframes & RWD (手機版優化核心)
+   ========================================= */
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes spinReverse { 100% { transform: rotate(-360deg); } }
+@keyframes blinkCursor { 50% { border-color: transparent; } }
+@keyframes bgScroll { 100% { background-position: 40px 40px; } }
+@keyframes gradientShift { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes pulseLight { 0% { opacity: 0.3; } 100% { opacity: 0.8; } }
+
+/* 手機版介面深度優化 */
+@media (max-width: 768px) {
+    header { padding: 10px 5%; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .text-logo { font-size: 18px; margin-bottom: 5px; }
+    nav ul { gap: 20px; width: 100%; justify-content: center; }
+    nav a { font-size: 12px; }
+    .nav-zh { font-size: 9px; }
+    
+    #hero { padding-top: 100px; min-height: 80vh; }
+    .cyber-core { width: 120px; height: 120px; margin-bottom: 30px; }
+    .hero-title { font-size: 2.2rem; margin-bottom: 15px; }
+    .hero-subtitle { font-size: 0.95rem; padding: 0 10px; }
+
+    section { padding: 80px 5% 40px; }
+    .section-title { font-size: 1.6rem; margin-bottom: 30px; }
+    
+    #about-grid { grid-template-columns: 1fr; gap: 30px; }
+    
+    /* 手機版關閉水平飛入，改為垂直浮現，避免 X 軸捲動條破版 */
+    .reveal-left, .reveal-right { transform: translateY(40px) skewX(0); }
+    
+    .glass-card { padding: 20px; }
+    .timeline-item { margin-bottom: 20px; }
+    .time-title { font-size: 1.05rem; }
+    .skill-tag { font-size: 0.75rem; padding: 4px 10px; margin: 0 4px 6px 0; }
+
+    .terminal-window { font-size: 12px; }
+    .terminal-body { min-height: 150px; padding: 15px; }
+    .cmd-line { flex-wrap: nowrap; overflow-x: auto; }
+    
+    .input-box { padding: 14px; font-size: 0.9rem; }
+    .submit-btn { padding: 14px; font-size: 0.9rem; }
+}
+
+/* 超小螢幕處理 */
+@media (max-width: 380px) {
+    nav ul { gap: 15px; }
+    .hero-title { font-size: 1.8rem; }
+    .glass-card { padding: 15px; }
+}

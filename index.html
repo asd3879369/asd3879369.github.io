@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="icon" href="logo.png" type="image/png">
+    <title>ReaL.Studio | 全端開發與視覺設計</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ambient-light"></div>
+
+    <header>
+        <div class="text-logo">ReaL.Studio</div>
+        <nav>
+            <ul>
+                <li><a href="#hero">System<span class="nav-zh">系統首頁</span></a></li>
+                <li><a href="#about">Core<span class="nav-zh">核心能力</span></a></li>
+                <li><a href="#contact">Ping<span class="nav-zh">建立連線</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="cyber-core reveal-up">
+                <div class="cyber-ring ring-1"></div>
+                <div class="cyber-ring ring-2"></div>
+                <div class="core-text">ReaL</div>
+            </div>
+            
+            <h1 class="hero-title reveal-up" style="transition-delay: 0.1s;">
+                全端架構與設計 <br>
+                <span class="typewriter-text" id="typewriter"></span>
+            </h1>
+            <p class="hero-subtitle reveal-up" style="transition-delay: 0.2s;">
+                打破前端視覺與後端邏輯的界線。<br>從精緻的 UI 設計到 Python / Lua 腳本開發，一手包辦。
+            </p>
+        </section>
+
+        <section id="about">
+            <div class="cross-bg" id="crossBg">
+                <div class="cross-line line-1"></div>
+                <div class="cross-line line-2"></div>
+            </div>
+
+            <h2 class="section-title reveal-left">
+                <span>[ Architecture & Skills ]</span>
+                核心架構與專業技能
+            </h2>
+            
+            <div id="about-grid">
+                
+                <div class="about-left reveal-left">
+                    <div class="glass-card" style="margin-bottom: 30px;">
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.8;">
+                            <span style="color: var(--text-main); font-weight: bold;">[ Initialize User ] 載入使用者資料...</span><br><br>
+                            您好，我是 ReaL。我不僅專精於視覺設計，更具備深厚的程式底層邏輯。我擅長將行銷思維、美學設計與前端/後端開發技術深度結合，致力於打造兼具視覺張力與系統效能的數位體驗。
+                        </p>
+                        
+                        <div style="margin-top: 25px;">
+                            <h4 style="color: var(--neon-cyan); margin-bottom: 12px; font-family: monospace; font-size: 0.9rem;">> 前端視覺_FRONTEND</h4>
+                            <span class="skill-tag">UI/UX 介面設計</span>
+                            <span class="skill-tag">網頁切版 (HTML/CSS)</span>
+                            <span class="skill-tag">JavaScript 動態</span>
+                            <span class="skill-tag">響應式設計 (RWD)</span>
+                            <span class="skill-tag">Photoshop / Figma</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3 style="margin-bottom: 20px; color: var(--text-main); font-family: monospace; font-size: 1.1rem;">> 執行專案_EXPERIENCE</h3>
+                        <div class="timeline-item">
+                            <div class="time-title">資深視覺設計師 / 開發者</div>
+                            <div class="time-date">2024 - PRESENT</div>
+                            <div class="time-desc">主導品牌視覺架構定調，優化設計至開發的工作流程，並處理跨部門之系統整合專案。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time-title">數位整合設計師</div>
+                            <div class="time-date">2020 - 2024</div>
+                            <div class="time-desc">執行 UI 介面優化研究，並實際參與前端畫面切版與基礎 API 資料串接實作。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-right reveal-right">
+                    
+                    <div class="terminal-window" style="margin-bottom: 30px;">
+                        <div class="terminal-header">
+                            <div class="term-dot dot-r"></div>
+                            <div class="term-dot dot-y"></div>
+                            <div class="term-dot dot-g"></div>
+                            <div class="term-title">bash - real_backend.sh</div>
+                        </div>
+                        <div class="terminal-body" id="termBody">
+                            <div class="cmd-comment"># 初始化後端模組與自動化腳本...</div>
+                            <div class="cmd-line"><span class="cmd-prompt">ReaL@server:~$</span><span class="cmd-text"> ./load_backend_skills.py</span></div>
+                            <div class="cmd-comment">Loading modules... [OK]</div>
+                            <div class="cmd-line" style="margin-top: 10px;"><span class="cmd-prompt">>>></span><span class="cmd-text" style="color: #60a5fa;"> import</span> python_api, lua_scripts</div>
+                            <div class="cmd-line"><span class="cmd-prompt">>>></span><span class="cmd-text"> system.execute(automation_task)</span></div>
+                            <div class="cmd-comment" style="color: var(--neon-cyan); margin-top: 10px;">[Data Parsed] API 連線已建立。資料同步中...</div>
+                            <div class="cmd-comment" style="color: var(--neon-cyan);">[Lua Executed] 伺服器端底層規則更新完畢。</div>
+                            <div class="cmd-line" style="margin-top: 15px;"><span class="cmd-prompt">ReaL@server:~$</span><span class="cmd-text type-anim">_</span></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h4 style="color: var(--neon-pink); margin-bottom: 12px; font-family: monospace; font-size: 0.9rem;">> 後端邏輯_BACKEND</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px; line-height: 1.8;">
+                            有別於一般純視覺設計師，我具備紮實的邏輯開發能力。能撰寫 <b>Python</b> 進行資料處理與自動化任務，並精通 <b>API 串接</b>。此外，我亦熟悉 <b>Lua</b> 腳本開發，能進行系統底層規則的制定與修改。
+                        </p>
+                        <span class="skill-tag" style="border-color: var(--text-code); color: var(--text-code);">Python 開發</span>
+                        <span class="skill-tag" style="border-color: var(--text-code); color: var(--text-code);">API 系統串接</span>
+                        <span class="skill-tag" style="border-color: var(--text-code); color: var(--text-code);">Lua 腳本撰寫</span>
+                        <span class="skill-tag" style="border-color: var(--text-code); color: var(--text-code);">流程自動化</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title reveal-up" style="display: block; text-align: center; margin-bottom: 40px;">
+                <span>[ Execute_Ping ]</span>
+                建立通訊連線
+            </h2>
+            <div class="form-wrapper reveal-up">
+                <p style="color: var(--text-muted); margin-bottom: 25px; text-align: center; font-family: monospace; font-size: 0.9rem;">
+                    > Awaiting payload. 等待傳送參數，請填寫下方欄位。
+                </p>
+                <form id="contactForm">
+                    <input type="text" id="senderName" class="input-box" placeholder="Parameter [Name]: 您的姓名" required>
+                    <input type="email" id="senderEmail" class="input-box" placeholder="Parameter [Email]: 您的電子信箱" required>
+                    <textarea id="messageContent" class="input-box" placeholder="String [Payload]: 請輸入訊息內容..." required></textarea>
+                    <button type="submit" id="submitBtn" class="submit-btn">
+                        POST /api/message <span>(發送訊息)</span>
+                    </button>
+                    <div id="form-status"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span class="text-logo" style="font-size: 14px; display: inline-block; margin-bottom: 10px;">ReaL.Studio</span><br>
+        > Process exited with code 0.<br>
+        © 2026 ReaL.Studio All rights reserved.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
